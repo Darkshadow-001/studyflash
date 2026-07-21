@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>study flash - AK7</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <h1>study flash</h1>
+      <p class="tagline">Create custom cards, flip to study, and track your progress.</p>
+      <p class="author">Created by AK7</p>
+    </header>
+
+    <!-- HOME VIEW -->
+    <section id="home-view" class="view active">
+      <div>
+        <div class="status-card" id="home-card-status">Loading cards...</div>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="showView('manage-view')">Add / Manage Cards</button>
+        <button class="btn btn-secondary" onclick="showView('progress-view')">View Progress & Ratings</button>
+        <button class="btn btn-primary" id="start-study-btn" onclick="startStudy()">Start Studying</button>
+      </div>
+    </section>
+
+    <!-- MANAGE CARDS VIEW -->
+    <section id="manage-view" class="view">
+      <div>
+        <form id="card-form" onsubmit="addCard(event)">
+          <div class="form-group">
+            <label for="front-input">Front (Question or Term)</label>
+            <input type="text" id="front-input" placeholder="e.g., What is photosynthesis?" required />
+          </div>
+          <div class="form-group">
+            <label for="back-input">Back (Answer or Definition)</label>
+            <textarea id="back-input" rows="3" placeholder="e.g., Process plants use to synthesize nutrients from sunlight." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Card</button>
+        </form>
+
+        <h3 class="section-title">Saved Cards (<span id="saved-count">0</span>)</h3>
+        <p class="storage-note">✨ Cards auto-save to Browser LocalStorage</p>
+        <div class="card-list" id="card-list"></div>
+      </div>
+      
+      <div>
+        <!-- Export / Save to Local Folder Feature -->
+        <button class="btn btn-secondary" onclick="exportCardsToFolder()">💾 Backup Deck to Local Folder</button>
+        <button class="btn btn-secondary" onclick="showView('home-view')">Back to Home</button>
+      </div>
+    </section>
+
+    <!-- PROGRESS & RATINGS VIEW -->
+    <section id="progress-view" class="view">
+      <div>
+        <h2 class="view-title">Study Statistics & Rating</h2>
+        
+        <!-- Overall Rating Badge -->
+        <div class="rating-badge-card" id="rating-badge-card">
+          <div class="rating-rank" id="overall-rank">S</div>
+          <div>
+            <div class="rating-title" id="overall-rating-title">Mastery Level</div>
+            <div class="rating-desc" id="overall-rating-desc">Complete sessions to generate your skill tier!</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total-cards">0</span>
+            <span class="stat-label">Total Cards</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-sessions">0</span>
+            <span class="stat-label">Sessions Done</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-reviewed">0</span>
+            <span class="stat-label">Cards Reviewed</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-accuracy">0%</span>
+            <span class="stat-label">Overall Accuracy</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button class="btn btn-danger" onclick="resetStats()">Reset Statistics</button>
+        <button class="btn btn-secondary" onclick="showView('home-view')">Back to Home</button>
+      </div>
+    </section>
+
+    <!-- STUDY MODE -->
+    <section id="study-view" class="view">
+      <div>
+        <div class="progress-bar" id="study-progress">Card 1 of 5</div>
+        
+        <div class="flashcard-wrapper" onclick="flipCard()">
+          <div class="flashcard" id="flashcard">
+            <div class="card-face card-front" id="card-front-text">Front Text</div>
+            <div class="card-face card-back" id="card-back-text">Back Text</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-container">
+        <button class="btn btn-secondary" id="flip-btn" onclick="flipCard()">Flip Card</button>
+        
+        <div class="btn-group" id="answer-buttons">
+          <button class="btn btn-danger" onclick="markCard(false)">Don't Know</button>
+          <button class="btn btn-success" onclick="markCard(true)">Know</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN WITH SESSION RATING -->
+    <section id="results-view" class="view">
+      <div class="results-card">
+        <h2>Session Complete!</h2>
+        <div class="score-display" id="score-text">0/0 Know</div>
+        
+        <!-- Dynamic Session Rating Box -->
+        <div class="session-rating-box">
+          <span class="session-rating-label">Session Rating:</span>
+          <div class="session-rating-tag" id="session-rating-tag">⭐⭐⭐⭐⭐ Excellent</div>
+          <p class="session-rating-feedback" id="session-rating-feedback">Great job!</p>
+        </div>
+      </div>
+
+      <div>
+        <button class="btn btn-primary" onclick="startStudy()">Study Again</button>
+        <button class="btn btn-secondary" onclick="showView('progress-view')">View Detailed Progress</button>
+        <button class="btn btn-secondary" onclick="showView('home-view')">Back to Home</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Built by AK7, 2026 | <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener">GitHub Repo</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
